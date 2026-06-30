@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SynthFlow — AI that turns your meetings into action</title>
+<meta name="description" content="SynthFlow listens to your calls, writes the notes, and assigns the follow-ups — so your team never drops the ball again." />
+<style>
+  :root{
+    --bg:#0a0a0f; --panel:#12121b; --ink:#f5f5fa; --mut:#9a9ab0;
+    --brand:#7c5cff; --brand2:#3ddc97; --line:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  .btn{display:inline-block;background:var(--brand);color:#fff;padding:14px 28px;border-radius:12px;
+    font-weight:600;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 8px 30px rgba(124,92,255,.35)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,92,255,.5)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(10,10,15,.7);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .logo b{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .navlinks{display:flex;gap:28px;align-items:center;color:var(--mut);font-size:15px}
+  .navlinks a:hover{color:var(--ink)}
+  /* hero */
+  .hero{padding:90px 0 70px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+    width:700px;height:700px;background:radial-gradient(circle,rgba(124,92,255,.25),transparent 60%);filter:blur(20px);z-index:-1}
+  .pill{display:inline-block;padding:6px 16px;border:1px solid var(--line);border-radius:999px;
+    color:var(--brand2);font-size:13px;font-weight:600;margin-bottom:24px}
+  h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin-bottom:20px}
+  h1 span{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{font-size:clamp(17px,2.4vw,21px);color:var(--mut);max-width:620px;margin:0 auto 36px}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .trust{margin-top:34px;color:var(--mut);font-size:14px}
+  /* logos */
+  .logos{display:flex;gap:40px;justify-content:center;align-items:center;flex-wrap:wrap;
+    opacity:.55;margin-top:22px;font-weight:700;letter-spacing:.04em;font-size:15px}
+  /* sections */
+  section{padding:80px 0}
+  .eyebrow{color:var(--brand2);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin-bottom:12px}
+  h2{font-size:clamp(28px,4vw,42px);text-align:center;letter-spacing:-.02em;margin-bottom:14px;font-weight:800}
+  .lead{color:var(--mut);text-align:center;max-width:560px;margin:0 auto 50px;font-size:18px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px}
+  .card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(61,220,151,.15));margin-bottom:18px}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:15px}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-size:40px;font-weight:800;
+    background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:10px}
+  /* pricing */
+  .price{max-width:440px;margin:0 auto;background:var(--panel);border:1px solid var(--brand);border-radius:22px;padding:40px;text-align:center;position:relative}
+  .price .amt{font-size:56px;font-weight:800;letter-spacing:-.03em}
+  .price .amt small{font-size:18px;color:var(--mut);font-weight:500}
+  .price ul{list-style:none;margin:24px 0;text-align:left}
+  .price li{padding:9px 0;color:var(--mut);display:flex;gap:10px}
+  .price li::before{content:"✓";color:var(--brand2);font-weight:800}
+  /* cta band */
+  .band{background:linear-gradient(120deg,rgba(124,92,255,.18),rgba(61,220,151,.12));
+    border:1px solid var(--line);border-radius:24px;padding:60px 30px;text-align:center}
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:14px;text-align:center}
+  @media(max-width:780px){.grid,.steps{grid-template-columns:1fr}.navlinks{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo"><b>◈ SynthFlow</b></div>
+  <div class="navlinks">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#cta" class="btn ghost" style="padding:10px 20px">Get started</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="pill">◆ Now with real-time call summaries</span>
+  <h1>Your meetings, <span>turned into action</span></h1>
+  <p class="sub">SynthFlow joins your calls, writes the notes, and assigns every follow-up automatically — so nothing slips through the cracks again.</p>
+  <div class="cta-row">
+    <a href="#cta" class="btn">Start free trial →</a>
+    <a href="#how" class="btn ghost">See how it works</a>
+  </div>
+  <div class="trust">No credit card required · Set up in 2 minutes · Cancel anytime</div>
+  <div class="logos"><span>NORTHWIND</span><span>ACME AI</span><span>LUMEN</span><span>VERTEX</span><span>QUANTA</span></div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <div class="eyebrow">Why teams switch</div>
+  <h2>Stop taking notes. Start shipping.</h2>
+  <p class="lead">SynthFlow does the boring part of every meeting so your team can focus on the work that matters.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🎙️</div><h3>Auto transcription</h3><p>Crystal-clear transcripts of every call, searchable in seconds. Supports 30+ languages.</p></div>
+    <div class="card"><div class="ico">✨</div><h3>Smart summaries</h3><p>The key decisions, blockers, and next steps — distilled into a clean recap, emailed instantly.</p></div>
+    <div class="card"><div class="ico">✅</div><h3>Action items</h3><p>Every "I'll handle that" becomes a tracked task, auto-assigned to the right person.</p></div>
+    <div class="card"><div class="ico">🔗</div><h3>Works everywhere</h3><p>Zoom, Meet, Teams, Slack, Notion, Linear — SynthFlow plugs into the tools you already use.</p></div>
+    <div class="card"><div class="ico">🔒</div><h3>Private by default</h3><p>SOC 2 compliant, end-to-end encrypted. Your conversations never train anyone's model.</p></div>
+    <div class="card"><div class="ico">⚡</div><h3>Instant recall</h3><p>Ask "what did we decide about pricing?" and get the answer from any past meeting.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="background:var(--panel)"><div class="wrap">
+  <div class="eyebrow">Dead simple</div>
+  <h2>Three steps. Zero effort.</h2>
+  <p class="lead">You run your meeting like normal. SynthFlow handles the rest.</p>
+  <div class="steps">
+    <div class="step"><h3>Connect your calendar</h3><p>SynthFlow auto-joins the calls you choose. One click, done.</p></div>
+    <div class="step"><h3>Have your meeting</h3><p>Talk like you always do. We capture, transcribe, and understand it live.</p></div>
+    <div class="step"><h3>Get the recap</h3><p>Summary + action items in your inbox before you've left the room.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="eyebrow">Simple pricing</div>
+  <h2>One plan. Everything included.</h2>
+  <p class="lead">Start free. Upgrade when your team's hooked.</p>
+  <div class="price">
+    <div class="amt">£12<small>/user / month</small></div>
+    <ul>
+      <li>Unlimited meetings & transcripts</li>
+      <li>AI summaries + action items</li>
+      <li>All integrations</li>
+      <li>Searchable meeting history</li>
+      <li>Priority support</li>
+    </ul>
+    <a href="#cta" class="btn" style="width:100%">Start 14-day free trial</a>
+  </div>
+</div></section>
+
+<section id="cta"><div class="wrap">
+  <div class="band">
+    <h2 style="margin-bottom:14px">Never write meeting notes again.</h2>
+    <p class="lead" style="margin-bottom:30px">Join 2,000+ teams who let SynthFlow handle the follow-through.</p>
+    <a href="#" class="btn">Start your free trial →</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>◈ SynthFlow</b> — meetings that work for you.</p>
+  <p style="margin-top:8px;opacity:.6">Demo landing page built by Dipper · Not a real product</p>
+</div></footer>
+</body>
+</html>
